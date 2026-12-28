@@ -2361,7 +2361,7 @@ function ownerHub() {
     },
 
     drawChart() {
-      const weeks = this.filteredWeeks.slice(0, 26);
+      const weeks = this.filteredWeeks;  // every week in the chosen view
       if (!weeks.length) return;
       const ctx = document.getElementById('compsChart');
       if (!ctx) return;
@@ -2452,7 +2452,7 @@ function ownerHub() {
     get rateSummary() {
       if (!this.compsData || !Object.keys(this.ownOpen).length) return null;
       let above = 0, at = 0, below = 0, noData = 0;
-      this.filteredWeeks.slice(0, 26).forEach(w => {
+      this.filteredWeeks.forEach(w => {
         const pos = this.ratePosition(w);
         if (!pos) { noData++; return; }
         if (pos === 'above_p75')  above++;
